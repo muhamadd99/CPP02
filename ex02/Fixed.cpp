@@ -6,7 +6,7 @@
 /*   By: mbani-ya <mbani-ya@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 11:32:27 by mbani-ya          #+#    #+#             */
-/*   Updated: 2025/10/26 23:15:12 by mbani-ya         ###   ########.fr       */
+/*   Updated: 2025/10/27 14:15:15 by mbani-ya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,33 +19,33 @@ const int	Fixed::fractional_bits = 8;
 
 Fixed::Fixed() : value(0) //fractional bits dont need to declare. am i corect?
 {
-	std::cout << "Default constructor called" << std::endl;
+	//std::cout << "Default constructor called" << std::endl;
 }
 
 Fixed::Fixed( const int intValue ) : value( intValue << fractional_bits)
 {
-	std::cout << "Int constructor called" << std::endl;
+	//std::cout << "Int constructor called" << std::endl;
 }
 
 Fixed::Fixed( const float  floatValue) : value(roundf(floatValue * (1 << fractional_bits)))
 {
-	std::cout << "Float constructor called" << std::endl;
+	//std::cout << "Float constructor called" << std::endl;
 }
 
 Fixed::~Fixed()
 {
-	std::cout << "Destructor called" << std::endl;	
+	//std::cout << "Destructor called" << std::endl;	
 }
 
 Fixed::Fixed(const Fixed& other) //: value(other.value)
 {
-	std::cout << "Copy constructor called" << std::endl;
+	//std::cout << "Copy constructor called" << std::endl;
 	*this = other;
 }
 
 Fixed& Fixed:: operator=(const Fixed& other)
 {
-	std::cout << "Copy assignment operator called" << std::endl;
+	//std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &other)
 		this->value = other.value;
 	return (*this);
@@ -53,13 +53,13 @@ Fixed& Fixed:: operator=(const Fixed& other)
 
 int	Fixed::getRawBits() const
 {
-	std::cout << "getRawBits member function called" << std::endl;
+	//std::cout << "getRawBits member function called" << std::endl;
 	return (this->value);
 }
 
 void	Fixed::setRawBits( int const raw )
 {
-	std::cout << " setRawBits member function called ";
+	//std::cout << " setRawBits member function called ";
 	this->value = raw;
 }
 
@@ -124,11 +124,13 @@ Fixed	Fixed::operator-(const Fixed& other) const
 	return (result);
 }
 
+//to avoid overflow when multiplying fixed point numbers.
 Fixed	Fixed::operator*(const Fixed& other) const
 {
 	return Fixed(this->toFloat() * other.toFloat());
 }
 
+//to avoid underflow and precision loss due to truncated decimal
 Fixed	Fixed::operator/(const Fixed& other) const
 {
 	return Fixed(this->toFloat() / other.toFloat());
@@ -158,4 +160,32 @@ Fixed	Fixed::operator--( int )
 	Fixed	tmp(*this);
 	this->value--;
 	return (tmp);
+}
+
+Fixed&	Fixed::min(Fixed& a, Fixed& b)
+{
+	if (a < b)
+		return (a);
+	return (b);
+}
+
+Fixed&	Fixed::max(Fixed& a, Fixed& b)
+{
+	if (a > b)
+		return (a);
+	return (b);
+}
+
+const Fixed&	Fixed::min(const Fixed& a, const Fixed& b)
+{
+	if (a < b)
+		return (a);
+	return (b);
+}
+
+const Fixed&	Fixed::max(const Fixed &a, const Fixed &b)
+{
+	if (a > b)
+		return (a);
+	return (b);
 }

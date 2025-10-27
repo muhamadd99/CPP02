@@ -6,7 +6,7 @@
 /*   By: mbani-ya <mbani-ya@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 23:38:36 by mbani-ya          #+#    #+#             */
-/*   Updated: 2025/10/26 23:08:25 by mbani-ya         ###   ########.fr       */
+/*   Updated: 2025/10/27 10:18:15 by mbani-ya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,11 @@ int main()
 	std::cout << ++a << std::endl;
 	std::cout << a << std::endl;
 	std::cout << a++ << std::endl;
+	std::cout << a << std::endl;
 
 	std::cout << b << std::endl;
+	
+	std::cout << Fixed::max( a, b ) << std::endl;
 	
 	return (0);
 }

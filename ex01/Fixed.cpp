@@ -6,7 +6,7 @@
 /*   By: mbani-ya <mbani-ya@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 11:32:27 by mbani-ya          #+#    #+#             */
-/*   Updated: 2025/10/26 23:13:23 by mbani-ya         ###   ########.fr       */
+/*   Updated: 2025/10/27 09:12:10 by mbani-ya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,11 @@ Fixed::Fixed(const Fixed& other) //: value(other.value)
 	*this = other;
 }
 
-Fixed& Fixed:: operator=(const Fixed& other)
+Fixed& Fixed::operator=(const Fixed& other)
 {
 	std::cout << "Copy assignment operator called" << std::endl;
 	if (this != &other)
-		this->value = other.getRawBits();
+		this->value = other.value;
 	return (*this);
 }
 
